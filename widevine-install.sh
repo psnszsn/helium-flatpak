@@ -53,7 +53,7 @@ echo "Extraction complete."
 echo "======================================================================"
 
 # Define installation paths
-install_base_dir="${HOME}/.var/app/io.github.ungoogled_software.ungoogled_chromium/config/chromium/WidevineCdm/${widevine_ver}"
+install_base_dir="${HOME}/.var/app/net.imput.helium/config/net.imput.helium/WidevineCdm/${widevine_ver}"
 install_so_path="${install_base_dir}/_platform_specific/linux_${chromium_arch}/libwidevinecdm.so"
 install_manifest_path="${install_base_dir}/manifest.json"
 install_license_path="${install_base_dir}/LICENSE.txt"
@@ -72,6 +72,6 @@ echo "**********************************************************************"
 echo "WideVine version ${widevine_ver} installed successfully!"
 echo "Installation path: ${install_base_dir}"
 echo
-echo "IMPORTANT: You may need to restart Ungoogled Chromium"
+echo "IMPORTANT: You may need to restart Helium"
 echo "           at least TWICE for WideVine to be detected and work."
 echo "**********************************************************************"

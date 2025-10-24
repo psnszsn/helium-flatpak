@@ -15,8 +15,8 @@ fi
 
 VERSION="$1"
 DATE=$(date -u -I)
-METAFILE="io.github.ungoogled_software.ungoogled_chromium.metainfo.xml"
-COMMIT_MSG="Update Ungoogled Chromium to ${VERSION}"
+METAFILE="net.imput.helium.metainfo.xml"
+COMMIT_MSG="Update Helium to ${VERSION}"
 
 choose_and_run() {
 	local -n binaries="$1"

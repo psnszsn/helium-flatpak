@@ -1,7 +1,7 @@
-app-id: io.github.ungoogled_software.ungoogled_chromium.Extension.block-dinosaur-game-policy
+app-id: net.imput.helium.Extension.block-dinosaur-game-policy
 # This should match the extension point version
 branch: '1'
-runtime: io.github.ungoogled_software.ungoogled_chromium
+runtime: net.imput.helium
 runtime-version: stable
 sdk: org.freedesktop.Sdk//24.08
 build-extension: true

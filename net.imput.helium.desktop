@@ -1,6 +1,6 @@
 [Desktop Entry]
 Version=1.0
-Name=Ungoogled Chromium
+Name=Helium
 # Only KDE 4 seems to use GenericName, so we reuse the KDE strings.
 # From Ubuntu's language-pack-kde-XX-base packages, version 9.04-20090413.
 GenericName=Web Browser
@@ -105,14 +105,14 @@ Comment[vi]=Truy cập Internet
 Comment[zh_CN]=访问互联网
 Comment[zh_HK]=連線到網際網路
 Comment[zh_TW]=連線到網際網路
-Exec=/app/bin/chromium %U
-StartupWMClass=chromium-browser
+Exec=/app/bin/helium %U
+StartupWMClass=helium
 StartupNotify=true
 Terminal=false
-Icon=io.github.ungoogled_software.ungoogled_chromium
+Icon=net.imput.helium
 Type=Application
 Categories=Network;WebBrowser;WebDevelopment;Viewer;
-Keywords=chrome;internet;browser;chromium;google;ungoogled;
+Keywords=helium;browser;internet;chromium;ungoogled;
 MimeType=application/pdf;application/rdf+xml;application/rss+xml;application/xhtml+xml;application/xhtml_xml;application/xml;image/gif;image/jpeg;image/png;image/webp;text/html;text/xml;x-scheme-handler/http;x-scheme-handler/https;
 Actions=new-window;new-private-window;
 
@@ -168,7 +168,7 @@ Name[uk]=Нове вікно
 Name[vi]=Cửa sổ Mới
 Name[zh_CN]=新建窗口
 Name[zh_TW]=開新視窗
-Exec=/app/bin/chromium %U
+Exec=/app/bin/helium %U
 
 [Desktop Action new-private-window]
 Name=New Incognito Window
@@ -220,4 +220,4 @@ Name[uk]=Нове вікно в режимі анонімного перегля
 Name[vi]=Cửa sổ ẩn danh mới
 Name[zh_CN]=新建隐身窗口
 Name[zh_TW]=新增無痕式視窗
-Exec=/app/bin/chromium --incognito %U
+Exec=/app/bin/helium --incognito %U

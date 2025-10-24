@@ -1,0 +1,11 @@
+[
+  {
+    "type": "patch",
+    "paths": [
+      "patches/helium/change-chromium-branding.patch",
+      "patches/helium/use-default-theme.patch",
+      "patches/helium/upstream-fix-wayland-color-management.patch",
+      "patches/helium/fix-swipe-between-pages.patch"
+    ]
+  }
+]

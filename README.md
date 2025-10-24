@@ -1,29 +1,26 @@
-# ungoogled-chromium flatpak
-
-Please direct bug reports to the [official repository](
-    https://github.com/ungoogled-software/ungoogled-chromium-flatpak) on GitHub.
+# Helium flatpak
 
 ### Extension points
 
 To avoid having to expose more of the host file system in the sandbox but still
 allowing extending Chromium, the following extension points are defined:
-- io.github.ungoogled_software.ungoogled_chromium.Policy
-- io.github.ungoogled_software.ungoogled_chromium.Extension
-- io.github.ungoogled_software.ungoogled_chromium.NativeMessagingHost
+- net.imput.helium.Policy
+- net.imput.helium.Extension
+- net.imput.helium.NativeMessagingHost
 
-#### io.github.ungoogled_software.ungoogled_chromium.Policy
+#### net.imput.helium.Policy
 
 This extension point can be used to configure custom Chromium policies and is
 currently on version '1' and will make any policy under the `policies/managed` and
 `policies/recommended` subdirectories available to Chromium.
 
-#### io.github.ungoogled_software.ungoogled_chromium.Extension
+#### net.imput.helium.Extension
 
 Similarly to the above, but for Chromium extensions, this extension point is
 also currently on version '1' and will make any extension under the `extensions`
 subdirectory available to Chromium.
 
-#### io.github.ungoogled_software.ungoogled_chromium.NativeMessagingHost
+#### net.imput.helium.NativeMessagingHost
 
 Also as above, but for [native messaging host](https://developer.chrome.com/docs/apps/nativeMessaging/)
 support. As the other extension points, this extension point is also currently
@@ -45,8 +42,8 @@ policies, extensions, etc.
 One example of such "unmanaged extension" could be an extension point that exposes
 all system policies installed under `/etc/chromium-browser/policies/{managed,recommended}`.
 This could be done for example by creating an extension point under
-`/var/lib/flatpak/extension/io.github.ungoogled_software.ungoogled_chromium.Policy.system-policies`, with
-`/var/lib/flatpak/extension/io.github.ungoogled_software.ungoogled_chromium.Policy.system-policies/<arch>/<version>`
+`/var/lib/flatpak/extension/net.imput.helium.Policy.system-policies`, with
+`/var/lib/flatpak/extension/net.imput.helium.Policy.system-policies/<arch>/<version>`
 being a symlink to `/etc/chromium-browser`. Note that `<version>` must match the
 extension point version.
 
@@ -57,20 +54,17 @@ symlink when bind mounting the extension point.
 ### How do I install WideVine CDM?
 
 1. Download and execute [widevine-install.sh](widevine-install.sh)
-2. Restart Ungoogled Chromium **twice** for the changes to take effect.
+2. Restart Helium **twice** for the changes to take effect.
 
 ### Miscellaneous Issues
 
 For other problems please check https://ungoogled-software.github.io/ungoogled-chromium-wiki/faq
-before creating an issue in this repository. However, keep in mind the following while
-reading any document about Ungoogled Chromium:
+before creating an issue in this repository. Helium inherits most behaviour from ungoogled-chromium,
+but note the following adjustments for the Flatpak build:
 
-* `~/.config/chromium` → `~/.var/app/io.github.ungoogled_software.ungoogled_chromium/config/chromium`
+* `~/.config/net.imput.helium` → `~/.var/app/net.imput.helium/config/net.imput.helium`
 
-`~/.config/chromium` is not accessible to Ungoogled Chromium and the above path should be used
-instead.
-
-Also keep in mind that after making a change, make sure to do a `flatpak kill io.github.ungoogled_software.ungoogled_chromium`
-to ensure that Ungoogled Chromium was actually restarted. This is because by default, Chromium
-runs in the background after being started for the first time (closing the window doesn't actually
-exit Chromium, just keeps it in a sort of "standby" mode).
+Also keep in mind that after making a change, make sure to do a `flatpak kill net.imput.helium`
+to ensure that Helium was actually restarted. This is because by default, Chromium-based browsers
+continue running in the background after being started for the first time (closing the window
+doesn't exit the process, it keeps it in a "standby" mode).

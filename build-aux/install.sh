@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euxo pipefail
 
-mkdir -pv "${FLATPAK_DEST}/chromium"
+mkdir -pv "${FLATPAK_DEST}/helium"
 
 TOPLEVEL_FILES=(
 	chrome
@@ -22,9 +22,9 @@ TOPLEVEL_FILES=(
 	vk_swiftshader_icd.json
 )
 
-cp -v "${TOPLEVEL_FILES[@]/#/out/Release/}" "${FLATPAK_DEST}/chromium/"
+cp -v "${TOPLEVEL_FILES[@]/#/out/Release/}" "${FLATPAK_DEST}/helium/"
 
-mkdir -pv "${FLATPAK_DEST}/chromium/locales"
+mkdir -pv "${FLATPAK_DEST}/helium/locales"
 for locale_path in out/Release/locales/*.pak; do
 	locale_file=${locale_path##*/}
 	lang_region=${locale_file%.pak}
@@ -35,19 +35,19 @@ for locale_path in out/Release/locales/*.pak; do
 
 	mkdir -pv "${dest_dir}"
 	gzip -9nc "${locale_path}" > "${dest_file}"
-	ln -svf "${dest_file}" "${FLATPAK_DEST}/chromium/locales/${locale_file}"
+	ln -svf "${dest_file}" "${FLATPAK_DEST}/helium/locales/${locale_file}"
 done
 
 for size in 24 48 64 128 256; do
-	install -Dvm644 "chrome/app/theme/chromium/product_logo_${size}.png" "${FLATPAK_DEST}/share/icons/hicolor/${size}x${size}/apps/io.github.ungoogled_software.ungoogled_chromium.png"
+	install -Dvm644 "chrome/app/theme/chromium/product_logo_${size}.png" "${FLATPAK_DEST}/share/icons/hicolor/${size}x${size}/apps/net.imput.helium.png"
 done
 
 for size in 16 32; do
-	install -Dvm644 "chrome/app/theme/default_100_percent/chromium/product_logo_${size}.png" "${FLATPAK_DEST}/share/icons/hicolor/${size}x${size}/apps/io.github.ungoogled_software.ungoogled_chromium.png"
+	install -Dvm644 "chrome/app/theme/default_100_percent/chromium/product_logo_${size}.png" "${FLATPAK_DEST}/share/icons/hicolor/${size}x${size}/apps/net.imput.helium.png"
 done
 
-install -Dvm644 chrome/app/theme/chromium/product_logo.svg "${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/io.github.ungoogled_software.ungoogled_chromium.svg"
+install -Dvm644 chrome/app/theme/chromium/product_logo.svg "${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/net.imput.helium.svg"
 install -Dvm644 cobalt.ini -t "${FLATPAK_DEST}/etc"
-install -Dvm644 io.github.ungoogled_software.ungoogled_chromium.desktop -t "${FLATPAK_DEST}/share/applications"
-install -Dvm644 io.github.ungoogled_software.ungoogled_chromium.metainfo.xml -t "${FLATPAK_DEST}/share/metainfo"
-install -Dvm755 chromium.sh "${FLATPAK_DEST}/bin/chromium"
+install -Dvm644 net.imput.helium.desktop -t "${FLATPAK_DEST}/share/applications"
+install -Dvm644 net.imput.helium.metainfo.xml -t "${FLATPAK_DEST}/share/metainfo"
+install -Dvm755 helium.sh "${FLATPAK_DEST}/bin/helium"

@@ -1,10 +1,10 @@
-app-id: io.github.ungoogled_software.ungoogled_chromium
+app-id: net.imput.helium
 runtime: org.freedesktop.Platform
 runtime-version: '24.08'
 sdk: org.freedesktop.Sdk
 base: org.chromium.Chromium.BaseApp
 base-version: '24.08'
-command: chromium
+command: helium
 finish-args:
   - --require-version=1.8.2
   - --device=all
@@ -32,7 +32,7 @@ finish-args:
   - --talk-name=org.cinnamon.ScreenSaver
   - --talk-name=org.mate.ScreenSaver
   - --talk-name=org.xfce.ScreenSaver
-  - --own-name=org.mpris.MediaPlayer2.chromium.*
+  - --own-name=org.mpris.MediaPlayer2.helium.*
   - --filesystem=/run/.heim_org.h5l.kcm-socket
   - --filesystem=xdg-run/pipewire-0
   # To install a PWA application
@@ -57,25 +57,25 @@ finish-args:
   - --filesystem=~/.config/kioslaverc
 
 add-extensions:
-  io.github.ungoogled_software.ungoogled_chromium.NativeMessagingHost:
+  net.imput.helium.NativeMessagingHost:
     version: '1'
-    directory: chromium/native-messaging-hosts
+    directory: helium/native-messaging-hosts
     merge-dirs: native-messaging-hosts
     subdirectories: true
     no-autodownload: true
     autodelete: true
 
-  io.github.ungoogled_software.ungoogled_chromium.Extension:
+  net.imput.helium.Extension:
     version: '1'
-    directory: chromium/extensions
+    directory: helium/extensions
     merge-dirs: extensions;native-messaging-hosts;policies/managed;policies/recommended
     subdirectories: true
     no-autodownload: true
     autodelete: true
 
-  io.github.ungoogled_software.ungoogled_chromium.Policy:
+  net.imput.helium.Policy:
     version: '1'
-    directory: chromium/policies
+    directory: helium/policies
     merge-dirs: policies/managed;policies/recommended
     subdirectories: true
     no-autodownload: true
@@ -99,6 +99,9 @@ build-options:
     # Paths to Node.js and OpenJDK
     NODE_HOME: /usr/lib/sdk/node22
     JAVA_HOME: /usr/lib/sdk/openjdk
+
+    # Python dependencies for Helium resource generation
+    PYTHONPATH: /app/lib/python3.12/site-packages
 
     # Allow the use of nightly features with stable Rust compiler
     # https://github.com/ungoogled-software/ungoogled-chromium/pull/2696#issuecomment-1918173198
@@ -134,10 +137,10 @@ modules:
   - name: extensions
     buildsystem: simple
     build-commands:
-      - mkdir -pv "${FLATPAK_DEST}"/chromium/{extensions,native-messaging-hosts,policies}
-      - for dir in native-messaging-hosts policies; do ln -sfv "${FLATPAK_DEST}/chromium/"{"${dir}",extensions}"/${dir}";
+      - mkdir -pv "${FLATPAK_DEST}"/helium/{extensions,native-messaging-hosts,policies}
+      - for dir in native-messaging-hosts policies; do ln -sfv "${FLATPAK_DEST}/helium/"{"${dir}",extensions}"/${dir}";
         done
-      - touch "${FLATPAK_DEST}/chromium/extensions/no-mount-stamp"
+      - touch "${FLATPAK_DEST}/helium/extensions/no-mount-stamp"
 
   - name: dconf
     buildsystem: meson
@@ -162,30 +165,62 @@ modules:
           stable-only: true
       - patches/dconf/_sources.json
 
-  - name: chromium
+  - name: python-deps
+    buildsystem: simple
+    # Managed by build-aux/update_python_deps.py
+    build-commands:
+      - pip3 install --prefix=/app --no-cache-dir --no-deps setuptools-75.1.0.tar.gz
+      - pip3 install --prefix=/app --no-cache-dir --no-deps wheel-0.44.0.tar.gz
+      - pip3 install --prefix=/app --no-cache-dir --no-deps Pillow-10.4.0.tar.gz
+    sources:
+      - type: archive
+        url: https://files.pythonhosted.org/packages/source/s/setuptools/setuptools-75.1.0.tar.gz
+        sha256: d59a21b17a275fb872a9c3dae73963160ae079f1049ed956880cd7c09b120538
+      - type: archive
+        url: https://files.pythonhosted.org/packages/source/w/wheel/wheel-0.44.0.tar.gz
+        sha256: a29c3f2817e95ab89aa4660681ad547c0e9547f20e75b0562fe7723c9a2a9d49
+      - type: archive
+        url: https://files.pythonhosted.org/packages/source/p/pillow/Pillow-10.4.0.tar.gz
+        sha256: 166c1cd4d24309b30d61f79f4a9114b7b2313d7450912277855ff5dfd7cd4a06
+
+  - name: helium
     buildsystem: simple
     build-commands:
       - ./build.sh
       - ./install.sh
     sources:
       - type: git
-        url: https://github.com/ungoogled-software/ungoogled-chromium
-        commit: 11b9b4f0eb6efa7e98f032dec2294c9a169c49b8
-        dest: uc
+        url: https://github.com/imputnet/helium
+        commit: 792a3d0dfaacbb40b759fbe704c97d99367b585d
+        dest: helium
       - type: archive
         url: https://commondatastorage.googleapis.com/chromium-browser-official/chromium-141.0.7390.107-lite.tar.xz
         sha256: 5bc04797e840e00fcae98b85a3bd43359e5342916e4b1f452d3d7e70acc43502
       - patches/chromium/_sources.json
       - patches/chromium-uc/_sources.json
+      - patches/helium/_sources.json
       - type: file
-        path: io.github.ungoogled_software.ungoogled_chromium.desktop
+        path: net.imput.helium.desktop
       - type: file
-        path: io.github.ungoogled_software.ungoogled_chromium.metainfo.xml
+        path: net.imput.helium.metainfo.xml
       - type: file
-        path: chromium.sh
+        path: helium.sh
       - type: file
         path: cobalt.ini
       - type: dir
         path: build-aux
-      - type: dir
-        path: branding/to_copy
+      - type: file
+        url: https://github.com/imputnet/helium-onboarding/releases/download/202509241653/helium-onboarding-202509241653.tar.gz
+        sha256: fb23110d391419fbbbe2c8f7c3d96765b9b50aa1c20025343ab7f8bd59f9e7ab
+        dest: helium-download-cache
+        dest-filename: onboarding-page-202509241653.tar.gz
+      - type: file
+        url: https://gist.githubusercontent.com/wukko/2a591364dda346e10219e4adabd568b1/raw/e75ae3c4a1ce940ef7627916a48bc40882d24d40/nonfree-search-engines-data.tar.gz
+        sha256: 00a87050fa3f941d04d67fb5763991e0b8ea399a88b505ab0e56dd263f06864c
+        dest: helium-download-cache
+        dest-filename: nonfree-search-engines-data.tar.gz
+      - type: file
+        url: https://github.com/imputnet/ublock-origin-crx/releases/download/1.67.0/uBlock0_1.67.0.crx
+        sha256: 969eaaa4e0b1893a35e1c5767c33bcfcc62737667644c97f644ff3c84677aff7
+        dest: helium-download-cache
+        dest-filename: ublock-origin-1.67.0.zip

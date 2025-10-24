@@ -20,11 +20,27 @@ CPPFLAGS+=' -D__DATE__=  -D__TIME__=  -D__TIMESTAMP__='
 CFLAGS+='   -Wno-unknown-warning-option'
 CXXFLAGS+=' -Wno-unknown-warning-option'
 
-# Apply Ungoogled Chromium changes
-uc/utils/prune_binaries.py . uc/pruning.list
-uc/utils/patches.py apply . uc/patches
-uc/utils/domain_substitution.py apply -r uc/domain_regex.list \
-	-f uc/domain_substitution.list -c domsubcache.tar.gz .
+# Fetch Helium extras (onboarding, bundled extensions, etc.) unless explicitly skipped.
+mkdir -pv helium-download-cache
+if [[ "${HELIUM_FETCH_EXTRAS:-0}" == "1" ]]; then
+	python3 helium/utils/downloads.py retrieve -i helium/extras.ini -c helium-download-cache
+else
+	echo "HELIUM_FETCH_EXTRAS not set; reusing cached archives if present" >&2
+fi
+python3 helium/utils/downloads.py unpack -i helium/extras.ini -c helium-download-cache .
+
+# Apply Helium changes
+helium/utils/prune_binaries.py . helium/pruning.list
+helium/utils/patches.py apply . helium/patches
+helium/utils/domain_substitution.py apply -r helium/domain_regex.list \
+	-f helium/domain_substitution.list -c domsubcache.tar.gz .
+
+# Helium branding and resource adjustments
+python3 helium/utils/name_substitution.py --sub -t . --backup-path helium-namesubs.tar.gz
+python3 helium/utils/helium_version.py --tree helium --chromium-tree .
+python3 helium/utils/generate_resources.py helium/resources/generate_resources.txt helium/resources
+python3 helium/utils/replace_resources.py helium/resources/helium_resources.txt helium/resources .
+rm -f helium-namesubs.tar.gz
 
 # Link our verisons of Node and OpenJDK into Chromium so the build scripts will
 # use them. For OpenJDK especially, this is a workaround for:
@@ -47,7 +63,7 @@ sed -i -e 's/\<xmlMalloc\>/malloc/' -e 's/\<xmlFree\>/free/' \
 	third_party/libxml/chromium/*.cc
 
 # Include the default GN args
-mapfile -t flags < uc/flags.gn
+mapfile -t flags < helium/flags.gn
 
 # Define a custom toolchain
 flags+=('custom_toolchain = "//build/toolchain/linux/unbundle:default"')
