@@ -42,7 +42,9 @@
     <p>Helium is free software. Source code, build scripts, and patches live in the Helium
       repositories maintained by imput.</p>
   </description>
-  <releases />
+  <releases>
+    <release version="0.6.5" date="2025-11-17" />
+  </releases>
   <content_rating type="oars-1.1" />
   <update_contact>https://github.com/imputnet/helium-linux/issues</update_contact>
 </component>

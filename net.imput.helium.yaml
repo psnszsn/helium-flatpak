@@ -1,9 +1,9 @@
 app-id: net.imput.helium
 runtime: org.freedesktop.Platform
-runtime-version: '24.08'
+runtime-version: '25.08'
 sdk: org.freedesktop.Sdk
 base: org.chromium.Chromium.BaseApp
-base-version: '24.08'
+base-version: '25.08'
 command: helium
 finish-args:
   - --require-version=1.8.2
@@ -82,7 +82,7 @@ add-extensions:
     autodelete: true
 
 build-options:
-  append-path: /usr/lib/sdk/llvm20/bin:/usr/lib/sdk/rust-stable/bin
+  append-path: /usr/lib/sdk/llvm21/bin:/usr/lib/sdk/rust-stable/bin
   append-ld-library-path: /usr/lib/sdk/rust-stable/lib
   env:
     # Use LLVM for builds
@@ -94,7 +94,7 @@ build-options:
     STRIP: llvm-strip
 
     # Point bindgen to LLVM's libclang
-    LIBCLANG_PATH: /usr/lib/sdk/llvm20/lib
+    LIBCLANG_PATH: /usr/lib/sdk/llvm21/lib
 
     # Paths to Node.js and OpenJDK
     NODE_HOME: /usr/lib/sdk/node22
@@ -112,7 +112,7 @@ build-options:
     CCACHE_SLOPPINESS: time_macros,include_file_ctime,include_file_mtime
 
 sdk-extensions:
-  - org.freedesktop.Sdk.Extension.llvm20
+  - org.freedesktop.Sdk.Extension.llvm21
   - org.freedesktop.Sdk.Extension.node22
   - org.freedesktop.Sdk.Extension.openjdk
   - org.freedesktop.Sdk.Extension.rust-stable
@@ -169,18 +169,18 @@ modules:
     buildsystem: simple
     # Managed by build-aux/update_python_deps.py
     build-commands:
-      - pip3 install --prefix=/app --no-cache-dir --no-deps setuptools-75.1.0.tar.gz
-      - pip3 install --prefix=/app --no-cache-dir --no-deps wheel-0.44.0.tar.gz
-      - pip3 install --prefix=/app --no-cache-dir --no-deps Pillow-10.4.0.tar.gz
+      - pip3 install --prefix=/app --no-cache-dir --no-deps --no-build-isolation --ignore-installed setuptools-75.1.0.tar.gz
+      - pip3 install --prefix=/app --no-cache-dir --no-deps --no-build-isolation --ignore-installed pybind11-2.13.6.tar.gz
+      - pip3 install --prefix=/app --no-cache-dir --no-deps --no-build-isolation --ignore-installed pillow-10.4.0.tar.gz
     sources:
-      - type: archive
+      - type: file
         url: https://files.pythonhosted.org/packages/source/s/setuptools/setuptools-75.1.0.tar.gz
         sha256: d59a21b17a275fb872a9c3dae73963160ae079f1049ed956880cd7c09b120538
-      - type: archive
-        url: https://files.pythonhosted.org/packages/source/w/wheel/wheel-0.44.0.tar.gz
-        sha256: a29c3f2817e95ab89aa4660681ad547c0e9547f20e75b0562fe7723c9a2a9d49
-      - type: archive
-        url: https://files.pythonhosted.org/packages/source/p/pillow/Pillow-10.4.0.tar.gz
+      - type: file
+        url: https://files.pythonhosted.org/packages/source/p/pybind11/pybind11-2.13.6.tar.gz
+        sha256: ba6af10348c12b24e92fa086b39cfba0eff619b61ac77c406167d813b096d39a
+      - type: file
+        url: https://files.pythonhosted.org/packages/source/p/pillow/pillow-10.4.0.tar.gz
         sha256: 166c1cd4d24309b30d61f79f4a9114b7b2313d7450912277855ff5dfd7cd4a06
 
   - name: helium
@@ -191,14 +191,17 @@ modules:
     sources:
       - type: git
         url: https://github.com/imputnet/helium
-        commit: 792a3d0dfaacbb40b759fbe704c97d99367b585d
+        commit: 0f9df28d13d92e735cad817af5ed6e22ec4927cb
         dest: helium
+      - type: git
+        url: https://github.com/imputnet/helium-linux
+        commit: 134e428d10d24ed1a993bbc507f56ab67370d5ab
+        dest: helium-linux
       - type: archive
-        url: https://commondatastorage.googleapis.com/chromium-browser-official/chromium-141.0.7390.107-lite.tar.xz
-        sha256: 5bc04797e840e00fcae98b85a3bd43359e5342916e4b1f452d3d7e70acc43502
+        url: https://commondatastorage.googleapis.com/chromium-browser-official/chromium-142.0.7444.162-lite.tar.xz
+        sha256: f9a082252754c38550b4b9b9b3daab4a3479ba1855e2fac5a4f2189fae89bc3e
       - patches/chromium/_sources.json
       - patches/chromium-uc/_sources.json
-      - patches/helium/_sources.json
       - type: file
         path: net.imput.helium.desktop
       - type: file
@@ -210,10 +213,10 @@ modules:
       - type: dir
         path: build-aux
       - type: file
-        url: https://github.com/imputnet/helium-onboarding/releases/download/202509241653/helium-onboarding-202509241653.tar.gz
-        sha256: fb23110d391419fbbbe2c8f7c3d96765b9b50aa1c20025343ab7f8bd59f9e7ab
+        url: https://github.com/imputnet/helium-onboarding/releases/download/202511061712/helium-onboarding-202511061712.tar.gz
+        sha256: 5728d2c6806f3f918f7fd0b358935fd4daa34c1117703c564917ede1dac8e199
         dest: helium-download-cache
-        dest-filename: onboarding-page-202509241653.tar.gz
+        dest-filename: onboarding-page-202511061712.tar.gz
       - type: file
         url: https://gist.githubusercontent.com/wukko/2a591364dda346e10219e4adabd568b1/raw/e75ae3c4a1ce940ef7627916a48bc40882d24d40/nonfree-search-engines-data.tar.gz
         sha256: 00a87050fa3f941d04d67fb5763991e0b8ea399a88b505ab0e56dd263f06864c

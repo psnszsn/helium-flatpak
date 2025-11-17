@@ -32,6 +32,8 @@ python3 helium/utils/downloads.py unpack -i helium/extras.ini -c helium-download
 # Apply Helium changes
 helium/utils/prune_binaries.py . helium/pruning.list
 helium/utils/patches.py apply . helium/patches
+# Apply helium-linux platform-specific patches
+helium/utils/patches.py apply . helium-linux/patches
 helium/utils/domain_substitution.py apply -r helium/domain_regex.list \
 	-f helium/domain_substitution.list -c domsubcache.tar.gz .
 
